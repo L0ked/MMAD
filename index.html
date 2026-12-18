@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Цифровизация ритейла X5 — исследование ММАД</title>
+<meta name="description" content="Как менялись цифровые продажи, покупки на ставку и рентабельность X5 в 2019–2025 годах. Две интерактивные модели и прогноз до 2030 года.">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="logo" href="#overview"><b>X5</b> Аналитика</a>
+<nav><a href="#overview">Обзор</a><a href="#data">Данные</a><a href="#models">Модели</a><a href="#compare">Сравнение</a><a href="#forecast">Прогноз</a></nav>
+<a class="files" href="#files"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 19V5q0-2 2-2h5l3 4h6q2 0 2 2v10q0 2-2 2H5q-2 0-2-2Z"/></svg>Материалы</a>
+<button id="menu" aria-label="Меню" aria-expanded="false">☰</button>
+</div></header>
+<main class="wrap">
+<section id="overview">
+<div class="hero">
+<div class="copy">
+<div class="tag"><i></i> Исследование ММАД <span>·</span> 2019–2025</div>
+<h1>Цифровизация<br>ритейла <em>X5</em></h1>
+<p>Как доля цифровых продаж связана с числом покупок на сотрудника и операционной рентабельностью компании?</p>
+<div class="actions"><a class="btn" href="#data">Изучить данные <span>↓</span></a><a class="btn white" href="#models">К моделям <span>↗</span></a></div>
+</div>
+<img src="store.png" alt="Магазин X5 с фургоном доставки и растущим графиком">
+</div>
+<div class="stats" id="stats"></div>
+</section>
+<section id="data"><div class="heading"><h2>Динамика показателей</h2><small>2019 — 2025</small></div>
+<div class="panel">
+<div class="tabs" id="metrics"></div>
+<div id="graph"></div>
+<p id="insight"></p>
+<details><summary>Исходные данные и методика</summary><div id="table"></div>
+<p>Долю цифровых продаж и операционную рентабельность получили делением цифровых продаж и операционной прибыли на выручку. Для расчёта покупок на ставку общий трафик разделили на число полных ставок. Два сотрудника на полдня вместе занимают одну ставку.</p>
+<p>Трафик учитывает повторные покупки. За 2024 и 2025 годы он охватывает «Пятёрочку», «Перекрёсток» и «Чижик», а ставки учитывают всех работников группы, включая привлечённых. Поэтому показатель даёт лишь приблизительную оценку производительности.</p></details>
+</div></section>
+<section id="models"><h2>Модели исследования</h2>
+<div class="pair">
+<div class="panel"><div class="tag">01 &nbsp; Регрессия</div><h3>Измените долю продаж</h3>
+<p>По данным семи лет модель оценивает, сколько покупок приходится на ставку и какая часть выручки остаётся после операционных расходов.</p>
+<label for="share">Доля цифровых продаж <strong id="percent"></strong></label>
+<input id="share" type="range" min="0" max="12" value="8.12" step=".01">
+<div class="ends"><span>0 %</span><span>12 %</span></div>
+<div class="results" id="reg" aria-live="polite"></div>
+<details><summary>Как работает регрессия</summary><p id="formula"></p><p>Корреляция доли и покупок равна 0,948, но для годовых изменений она всего 0,196. Совместный рост не доказывает причинную связь. За пределами наблюдавшихся 0,25–6,15 % неопределённость выше.</p></details>
+</div>
+<div class="panel"><div class="tag">02 &nbsp; Имитация</div><h3>Соберите сценарий на 2027 год</h3>
+<p>Начните с 2025 года. Для каждого из двух следующих лет выберите, изменения какого года повторятся. У трёх показателей общий сценарий.</p>
+<div class="choices"><label>Шаг 1<select id="first"></select></label><label>Шаг 2<select id="second"></select></label><button class="btn" id="run">Случайная пара</button></div>
+<div id="sim" aria-live="polite"></div>
+<details><summary>Что показали все 36 сценариев</summary><p>Доля цифровых продаж выросла во всех 36 парах. В 7 случаях покупок на ставку стало меньше, чем в 2025 году, в 17 снизилась рентабельность. В переборе учитываются порядок лет и повторы.</p></details>
+</div></div></section>
+<section id="compare"><h2>Какая модель точнее?</h2>
+<div class="panel pair"><div><h3>Средняя ошибка прогноза</h3><p>Для проверки на 2024 год использовали данные по 2022 год, для 2025-го — по 2023 год. Чем короче полоса, тем ближе прогноз к факту.</p><p>Имитация точнее оценила покупки, а регрессия — рентабельность. По обоим показателям вместе у регрессии меньше средняя абсолютная процентная ошибка (MAPE).</p></div>
+<div><div class="tabs" id="errors"></div><div id="bars" aria-live="polite"></div></div></div></section>
+<section id="forecast"><h2>Прогноз до 2030 года</h2>
+<div class="panel"><p>Если доля цифровых продаж продолжит расти на 0,984 процентного пункта в год, к 2027 году она достигнет 8,12 %. По регрессии это около <b>25 120 покупок на ставку</b> и <b>5,64 рубля операционной прибыли</b> на 100 рублей выручки.</p><div id="future"></div>
+<p>Прогноз предполагает, что состав цифровых продаж останется таким же, как в 2025 году. Модели проверяли только на два года вперёд, поэтому оценки на 2028–2030 годы менее надёжны.</p></div></section>
+<section id="files"><h2>Материалы проекта</h2><div class="stats">
+<a class="panel" download href="report.pdf">Отчёт <small>PDF ↓</small></a>
+<a class="panel" download href="model.xlsx">Расчёты <small>XLSX ↓</small></a>
+<a class="panel" download href="slides.pptx">Презентация <small>PPTX ↓</small></a></div>
+<p>Источники — годовые и операционные отчёты X5 и статистика Росстата. Полный список со ссылками приведён в отчёте.</p></section>
+<footer>Владимир Петрачков · 241-327 · ММАД <a href="#overview">Наверх ↑</a></footer>
+</main></body></html>
